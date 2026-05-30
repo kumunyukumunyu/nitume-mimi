@@ -1,0 +1,26 @@
+flowchart TD
+  title["Mtiririko Kamili wa Usalama — Secure Driver Onboarding (KYC)"]
+
+  A["Mdereva anafungua App<br/>APP_ROLE = driver"] --> B{DriverGateScreen}
+  B -->|"Hakuna maombi / !is_verified"| C["Hatua 1: Jina + Simu OTP + Email + Aina ya Gari"]
+  C --> C2["POST /drivers/register/send-otp/ + verify-otp/"]
+  C2 --> D["Hatua 2: Plate + Leseni + 7 Nyaraka + Liveness"]
+  D --> E["Hatua 3: Muhtasari + Wasilisha Maombi"]
+  E --> F["Backend: DriverApplication status=pending<br/>Face match sim + Blacklist check"]
+  F --> G["DriverApplicationStatusScreen<br/>SMS: masaa 24–48"]
+  G --> H{Admin: PendingDriversScreen}
+  H -->|Idhinisha| I["is_verified = true + SMS"]
+  H -->|Kataa| J["status = rejected + sababu"]
+  H -->|Maelezo Zaidi| K["status = more_info"]
+  I --> L["DriverVerifiedGuard → DriverTabs"]
+  B -->|is_verified| L
+
+  classDef primary fill:#1E3A8A,stroke:#1E3A8A,color:#fff
+  classDef accent fill:#10B981,stroke:#10B981,color:#fff
+  classDef neutral fill:#F3F4F6,stroke:#9CA3AF,color:#111827
+  classDef warn fill:#FEF3C7,stroke:#D97706,color:#92400E
+  class A,B primary
+  class I,L accent
+  class C,C2,D,E,F,G neutral
+  class H primary
+  class J,K warn

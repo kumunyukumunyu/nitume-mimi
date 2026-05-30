@@ -1,0 +1,19 @@
+flowchart TD
+  A[App open] --> B{Health check port 8000}
+  B -->|Online| C[Demo login JWT]
+  B -->|Offline| D[Demo Mode banner]
+  C --> E[Home: pickup + dropoff]
+  D --> E
+  E --> F[Geocode + fare estimate]
+  F --> G[Tuma Ombi]
+  G -->|Live| H[POST /trips/request/]
+  G -->|Offline| I[demo-id sheet]
+  H --> J[Sheet: waiting_driver + poll]
+  J --> K[~3s driver_found]
+  I --> K2[Timer driver_found]
+  K --> L[Thibitisha Safari]
+  K2 --> L
+  L --> M[POST /trips/id/confirm/]
+  M --> N[TripTracking poll 2s]
+  N --> O[Map + timeline live]
+  O --> P[completed → Payment]

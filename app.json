@@ -1,0 +1,32 @@
+{
+  "name": "NitumeMimi",
+  "displayName": "NITUME MIMI",
+  "version": "1.0.0",
+  "description": "Huduma ya safari na usafirishaji Tanzania — pikipiki, bajaji, na gari.",
+  "android": {
+    "package": "com.nitumemimi",
+    "versionCode": 1,
+    "permissions": [
+      "INTERNET",
+      "ACCESS_NETWORK_STATE",
+      "ACCESS_FINE_LOCATION",
+      "ACCESS_COARSE_LOCATION"
+    ],
+    "playStoreUrl": "",
+    "splash": {
+      "backgroundColor": "#1E3A8A",
+      "resizeMode": "contain"
+    }
+  },
+  "ios": {
+    "bundleIdentifier": "com.nitumemimi",
+    "buildNumber": "1"
+  },
+  "extra": {
+    "statusLabel": "Ready for Demo",
+    "demoLabel": "Demo v1.0",
+    "eas": {
+      "projectId": ""
+    }
+  }
+}

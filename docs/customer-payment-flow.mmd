@@ -1,0 +1,16 @@
+sequenceDiagram
+  participant C as Mteja
+  participant T as TripTracking
+  participant P as PaymentScreen
+  participant API as Django
+
+  C->>T: Safari completed
+  T->>P: Navigate (amount, tripId)
+  P->>API: POST /payments/mpesa/stkpush/
+  API-->>P: checkout_request_id + Ingiza PIN...
+  P->>P: Wait ~4s (simulated)
+  P->>API: POST /payments/confirm/
+  API-->>P: Receipt + trip.is_paid=true
+  API->>API: final_fare, driver total_trips++
+  P->>C: Success receipt
+  C->>C: Rating screen
